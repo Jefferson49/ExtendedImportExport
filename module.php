@@ -32,11 +32,18 @@
  *
  */
 
-
 declare(strict_types=1);
 
 namespace Jefferson49\Webtrees\Module\ExtendedImportExport;
 
+use Fisharebest\Webtrees\Webtrees;
+
+
 require_once __DIR__ . '/autoload.php';
 
-return new DownloadGedcomWithURL();
+if (version_compare(Webtrees::VERSION, '2.3.0', '>=')) {
+    return new ExtendedImportExport23();
+}
+else {
+    return new ExtendedImportExport22();
+}

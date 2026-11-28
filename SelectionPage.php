@@ -44,6 +44,7 @@ use Fisharebest\Webtrees\Http\ViewResponseTrait;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Services\TreeService;
 use Fisharebest\Webtrees\Validator;
+use Fisharebest\Webtrees\Webtrees;
 use Jefferson49\Webtrees\Helpers\Functions;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -85,7 +86,12 @@ class SelectionPage implements RequestHandlerInterface
             $tree_name = Validator::parsedBody($request)->string('tree_name', '');
         }
 
-        $tree = $this->tree_service->all()[$tree_name] ?? null;
+        if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+            $tree = $this->tree_service->all()->array()[$tree_name] ?? null;
+        }
+        else {
+            $tree = $this->tree_service->all()[$tree_name] ?? null;
+        }
 
         $download_gedcom_with_url = Functions::getFromContainer(DownloadGedcomWithURL::class);
         $tree_list = $this->tree_service->titles();

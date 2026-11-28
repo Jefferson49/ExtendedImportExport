@@ -36,6 +36,8 @@ declare(strict_types=1);
 
 namespace Jefferson49\Webtrees\Module\ExtendedImportExport;
 
+use Fisharebest\Database\Query\QueryBuilder;
+use Fisharebest\Webtrees\DB;
 use Fisharebest\Webtrees\Encodings\UTF8;
 use Fisharebest\Webtrees\Enums\AccessLevel;
 use Fisharebest\Webtrees\Factories\AbstractGedcomRecordFactory;
@@ -48,7 +50,7 @@ use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\GedcomExportService;
 use Fisharebest\Webtrees\Tree;
 use Fisharebest\Webtrees\Webtrees;
-use Illuminate\Database\Capsule\Manager as DB;
+use Illuminate\Database\Capsule\Manager as IlluminateDB;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Support\Collection;
@@ -602,16 +604,33 @@ class FilteredGedcomExportService extends GedcomExportService
 
     /**
      * Code from:  Fisharebest\Webtrees\Services\GedcomExportService->familyQuery
-     * Last Check: 2026-09-26
+     * Last Check: 2026-11-28
      *
      * @param Tree $tree
      * @param bool $sort_by_xref
      *
-     * @return Builder
+     * @return Builder|QueryBuilder
      */
-    private function familyQuery(Tree $tree, bool $sort_by_xref): Builder
+    private function familyQuery(Tree $tree, bool $sort_by_xref): Builder|QueryBuilder
     {
-        $query = DB::table('families')
+        if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+            $query = DB::query()
+                ->select('f_gedcom', 'f_id')
+                ->from('families')
+                ->whereEqual('f_file', $tree->id());
+
+            if ($sort_by_xref) {
+                $query = $query
+                    ->orderBy(
+                        DB::ascending(DB::length('f_id')),
+                        DB::ascending('f_id'),
+                    );
+            }
+
+            return $query;
+        }
+
+        $query = IlluminateDB::table('families')
             ->where('f_file', '=', $tree->id())
             ->select(['f_gedcom', 'f_id']);
 
@@ -626,16 +645,33 @@ class FilteredGedcomExportService extends GedcomExportService
 
     /**
      * Code from:  Fisharebest\Webtrees\Services\GedcomExportService->individualQuery
-     * Last Check: 2026-09-26
+     * Last Check: 2026-11-28
      *
      * @param Tree $tree
      * @param bool $sort_by_xref
      *
-     * @return Builder
+     * @return Builder|QueryBuilder
      */
-    private function individualQuery(Tree $tree, bool $sort_by_xref): Builder
+    private function individualQuery(Tree $tree, bool $sort_by_xref): Builder|QueryBuilder
     {
-        $query = DB::table('individuals')
+        if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+            $query = DB::query()
+                ->select('i_gedcom', 'i_id')
+                ->from('individuals')
+                ->whereEqual('i_file', $tree->id());
+
+            if ($sort_by_xref) {
+                $query = $query
+                    ->orderBy(
+                        DB::ascending(DB::length('i_id')),
+                        DB::ascending('i_id'),
+                    );
+            }
+
+            return $query;
+        }
+
+        $query = IlluminateDB::table('individuals')
             ->where('i_file', '=', $tree->id())
             ->select(['i_gedcom', 'i_id']);
 
@@ -650,16 +686,33 @@ class FilteredGedcomExportService extends GedcomExportService
 
     /**
      * Code from:  Fisharebest\Webtrees\Services\GedcomExportService->sourceQuery
-     * Last Check: 2026-09-26
+     * Last Check: 2026-11-28
      *
      * @param Tree $tree
      * @param bool $sort_by_xref
      *
-     * @return Builder
+     * @return Builder|QueryBuilder
      */
-    private function sourceQuery(Tree $tree, bool $sort_by_xref): Builder
+    private function sourceQuery(Tree $tree, bool $sort_by_xref): Builder|QueryBuilder
     {
-        $query = DB::table('sources')
+        if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+            $query = DB::query()
+                ->select('s_gedcom', 's_id')
+                ->from('sources')
+                ->whereEqual('s_file', $tree->id());
+
+            if ($sort_by_xref) {
+                $query = $query
+                    ->orderBy(
+                        DB::ascending(DB::length('s_id')),
+                        DB::ascending('s_id'),
+                    );
+            }
+
+            return $query;
+        }
+
+        $query = IlluminateDB::table('sources')
             ->where('s_file', '=', $tree->id())
             ->select(['s_gedcom', 's_id']);
 
@@ -674,16 +727,33 @@ class FilteredGedcomExportService extends GedcomExportService
 
     /**
      * Code from:  Fisharebest\Webtrees\Services\GedcomExportService->mediaQuery
-     * Last Check: 2026-09-26
+     * Last Check: 2026-11-28
      *
      * @param Tree $tree
      * @param bool $sort_by_xref
      *
-     * @return Builder
+     * @return Builder|QueryBuilder
      */
-    private function mediaQuery(Tree $tree, bool $sort_by_xref): Builder
+    private function mediaQuery(Tree $tree, bool $sort_by_xref): Builder|QueryBuilder
     {
-        $query = DB::table('media')
+        if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+            $query = DB::query()
+                ->select('m_gedcom', 'm_id')
+                ->from('media')
+                ->whereEqual('m_file', $tree->id());
+
+            if ($sort_by_xref) {
+                $query = $query
+                    ->orderBy(
+                        DB::ascending(DB::length('m_id')),
+                        DB::ascending('m_id'),
+                    );
+            }
+
+            return $query;
+        }
+
+        $query = IlluminateDB::table('media')
             ->where('m_file', '=', $tree->id())
             ->select(['m_gedcom', 'm_id']);
 
@@ -698,16 +768,35 @@ class FilteredGedcomExportService extends GedcomExportService
 
     /**
      * Code from:  Fisharebest\Webtrees\Services\GedcomExportService->otherQuery
-     * Last Check: 2026-09-26
+     * Last Check: 2026-11-28
      *
      * @param Tree $tree
      * @param bool $sort_by_xref
      *
-     * @return Builder
+     * @return Builder|QueryBuilder
      */
-    private function otherQuery(Tree $tree, bool $sort_by_xref): Builder
+    private function otherQuery(Tree $tree, bool $sort_by_xref): Builder|QueryBuilder
     {
-        $query = DB::table('other')
+        if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+            $query = DB::query()
+                ->select('o_gedcom', 'o_id')
+                ->from('other')
+                ->whereEqual('o_file', $tree->id())
+                ->whereNotIn('o_type', [Header::RECORD_TYPE, 'TRLR']);
+
+            if ($sort_by_xref) {
+                $query = $query
+                    ->orderBy(
+                        DB::ascending('o_type'),
+                        DB::ascending(DB::length('o_id')),
+                        DB::ascending('o_id'),
+                    );
+            }
+
+            return $query;
+        }
+
+        $query = IlluminateDB::table('other')
             ->where('o_file', '=', $tree->id())
             ->whereNotIn('o_type', [Header::RECORD_TYPE, 'TRLR'])
             ->select(['o_gedcom', 'o_id']);

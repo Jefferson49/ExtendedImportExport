@@ -45,6 +45,7 @@ use Fisharebest\Webtrees\Services\AdminService;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Services\TreeService;
 use Fisharebest\Webtrees\Validator;
+use Fisharebest\Webtrees\Webtrees;
 use Jefferson49\Webtrees\Helpers\Functions;
 use Jefferson49\Webtrees\Internationalization\MoreI18N;
 use Psr\Http\Message\ResponseInterface;
@@ -88,7 +89,13 @@ class ExportGedcomPage implements RequestHandlerInterface
         $download_gedcom_with_url = Functions::getFromContainer(DownloadGedcomWithURL::class);
 
         $tree_name             = Validator::queryParams($request)->string('tree_name', '');
-        $tree                  = $this->tree_service->all()[$tree_name] ?? null;
+
+        if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+            $tree = $this->tree_service->all()->array()[$tree_name] ?? null;
+        }
+        else {
+            $tree = $this->tree_service->all()[$tree_name] ?? null;
+        }
 
         $export_clippings_cart = Validator::queryParams($request)->boolean('export_clippings_cart', false);
         $GEDBAS_Id             = Validator::queryParams($request)->string('GEDBAS_Id', '');

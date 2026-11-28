@@ -36,15 +36,13 @@ declare(strict_types=1);
 
 namespace Jefferson49\Webtrees\Module\ExtendedImportExport;
 
-use Fisharebest\Webtrees\Auth;
-use Fisharebest\Webtrees\Contracts\UserInterface;
+use Fisharebest\Collection\Collection as Collection;
+use Fisharebest\Webtrees\DB;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Webtrees;
 use Fisharebest\Webtrees\Tree;
-use Illuminate\Database\Capsule\Manager as DB;
-use Illuminate\Support\Collection;
-use Illuminate\Database\Query\Builder;
-use Illuminate\Database\Query\JoinClause;
+use Illuminate\Database\Capsule\Manager as IlluminateDB;
+use Illuminate\Support\Collection as IlluminateCollection;
 
 /**
  * Functions to be used in the Extended Import/Export module.
@@ -55,53 +53,48 @@ class Functions
      * All the trees, even if current user has no permission to access
      * This is a modified version of the all method of TreeService (which only returns trees with permission)
      *
-     * @return Collection<array-key,Tree>
+     * @return Collection<Tree>|IlluminateCollection<array-key,Tree>
      */
-    public static function getAllTrees(): Collection
+    public static function getAllTrees(): Collection|IlluminateCollection
     {
         if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
 
-            //Code for webtrees versions < 2.2.6 with old database schema
+            //Code for webtrees versions >= 2.3 with new database schema
+            //
+            //Code from webtrees 2.3: Fisharebest\Webtrees\Services\TreeService->all()
+            //Last check: 2026-11-27
 
             return Registry::cache()->array()->remember('all-trees', static function (): Collection {
                 // All trees
-                $query = DB::table('gedcom')
-                    ->leftJoin('gedcom_setting', static function (JoinClause $join): void {
-                        $join->on('gedcom_setting.gedcom_id', '=', 'gedcom.gedcom_id')
-                            ->where('gedcom_setting.setting_name', '=', 'title');
-                    })
-                    ->where('gedcom.gedcom_id', '>', 0)
-                    ->select([
-                        'gedcom.gedcom_id AS tree_id',
-                        'gedcom.gedcom_name AS tree_name',
-                        'gedcom_setting.setting_value AS tree_title',
-                    ])
-                    ->orderBy('gedcom.sort_order')
-                    ->orderBy('gedcom_setting.setting_value');
+                $query = DB::query()
+                    ->select('gedcom.*')
+                    ->from('gedcom')
+                    ->whereGreaterThan('gedcom.gedcom_id', 0);
 
+                $query = $query
+                    ->orderBy(
+                        DB::ascending('gedcom.sort_order'),
+                        DB::ascending('gedcom.title'),
+                    );
+
+                // TODO - do we need the array keys, or would a list of trees be sufficient?
                 return $query
-                    ->get()
-                    ->mapWithKeys(static function (object $row): array {
-                        return [$row->tree_name => Tree::rowMapper()($row)];
-                    });
+                    ->get(in: IlluminateCollection::class)
+                    ->map(Tree::fromDB(...))
+                    ->mapWithKeys(static fn (Tree $tree): array => [$tree->name() => $tree]);
             });
         }
         else {
 
-            //Code for webtrees versions >= 2.2.6 with new database schema
+            //Code for webtrees versions < 2.3 with old database schema
+            //
+            //Code from webtrees 2.2.6: Fisharebest\Webtrees\Services\TreeService->all()
+            //Last check: 2026-11-27
 
-            return Registry::cache()->array()->remember('all-trees', static function (): Collection {
+            return Registry::cache()->array()->remember('all-trees', static function (): IlluminateCollection {
                 // All trees
-                $query = DB::table('gedcom')
+                $query = IlluminateDB::table('gedcom')
                     ->where('gedcom.gedcom_id', '>', 0)
-                    ->when(!Auth::isAdmin(), function (Builder $query): void {
-                        $query->leftJoin('user_gedcom_setting', static function (JoinClause $join): void {
-                            $join
-                                ->on('user_gedcom_setting.gedcom_id', '=', 'gedcom.gedcom_id')
-                                ->where('user_id', '=', Auth::id())
-                                ->where('setting_name', '=', UserInterface::PREF_TREE_ROLE);
-                        });
-                    })
                     ->select(['gedcom.*'])
                     ->orderBy('gedcom.sort_order')
                     ->orderBy('gedcom.title');

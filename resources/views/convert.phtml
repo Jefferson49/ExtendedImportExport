@@ -4,26 +4,27 @@ declare(strict_types=1);
 
 namespace Jefferson49\Webtrees\Module\ExtendedImportExport;
 
+use Fisharebest\Collection\Collection;
 use Fisharebest\Webtrees\Encodings\ANSEL;
 use Fisharebest\Webtrees\Encodings\ASCII;
 use Fisharebest\Webtrees\Encodings\UTF16BE;
 use Fisharebest\Webtrees\Encodings\UTF8;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\View;
-use Illuminate\Support\Collection;
+use Illuminate\Support\Collection as IlluminateCollection;
 use Jefferson49\Webtrees\Internationalization\MoreI18N;
 
 
 /**
- * @var  string                 $title,
- * @var  string                 $folder,
- * @var  string                 $gedcom_filename,
- * @var  string                 $filename_converted,
- * @var  Collection<int,string> $gedcom_files,
- * @var  array                  $gedcom_filter_list
- * @var  string                 $gedcom_filter1
- * @var  string                 $gedcom_filter2
- * @var  string                 $gedcom_filter3
+ * @var  string                                              $title,
+ * @var  string                                              $folder,
+ * @var  string                                              $gedcom_filename,
+ * @var  string                                              $filename_converted,
+ * @var  Collection<string>|IlluminateCollection<int,string> $gedcom_files,
+ * @var  array                                               $gedcom_filter_list
+ * @var  string                                              $gedcom_filter1
+ * @var  string                                              $gedcom_filter2
+ * @var  string                                              $gedcom_filter3
  */
 
 ?>

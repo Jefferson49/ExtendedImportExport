@@ -38,6 +38,7 @@ namespace Jefferson49\Webtrees\Module\ExtendedImportExport;
 
 use Fig\Http\Message\RequestMethodInterface;
 use Fig\Http\Message\StatusCodeInterface;
+use Fisharebest\Collection\Collection;
 use Fisharebest\Webtrees\DB;
 use Fisharebest\Webtrees\Encodings\ANSEL;
 use Fisharebest\Webtrees\Encodings\ASCII;
@@ -96,7 +97,7 @@ use Fisharebest\Webtrees\Validator;
 use Fisharebest\Webtrees\View;
 use Fisharebest\Webtrees\Webtrees;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Support\Collection;
+use Illuminate\Support\Collection as IlluminateCollection;
 use Jefferson49\Webtrees\Authorization\Auth;
 use Jefferson49\Webtrees\Helpers\Authorization;
 use Jefferson49\Webtrees\Helpers\Functions as CommonFunctions;
@@ -138,7 +139,6 @@ class DownloadGedcomWithURL extends AbstractModule implements
 	ModuleCustomInterface,
 	ModuleConfigInterface,
 	RequestHandlerInterface,
-    ModuleDataFixInterface,
     ModuleGlobalInterface,
     ModuleListInterface
 {
@@ -317,8 +317,8 @@ class DownloadGedcomWithURL extends AbstractModule implements
         $this->gedcom_temp_path = 'modules_v4/' . basename(__DIR__) . '/resources/temp/';
 
         //Register the routes for the custom module
-        CommonFunctions::registerRoute(self::ROUTE_REMOTE_ACTION, static::class, $this);
-        CommonFunctions::registerRoute(self::ROUTE_REMOTE_ACTION_OLD, 'DownloadGedcomWithURL', $this);
+        CommonFunctions::registerRoute(self::ROUTE_REMOTE_ACTION, DownloadGedcomWithURL::class, null);
+        CommonFunctions::registerRoute(self::ROUTE_REMOTE_ACTION_OLD, 'DownloadGedcomWithURL', DownloadGedcomWithURL::class);
         CommonFunctions::registerRoute(self::ROUTE_SELECTION_PAGE, SelectionPage::class, null, [AuthAdministrator::class]);
         CommonFunctions::registerRoute(self::ROUTE_IMPORT_PAGE, ImportGedcomPage::class, null, [AuthAdministrator::class]);
         CommonFunctions::registerRoute(self::ROUTE_EXPORT_PAGE, ExportGedcomPage::class, null, [AuthAdministrator::class]);
@@ -988,10 +988,12 @@ class DownloadGedcomWithURL extends AbstractModule implements
      * @param Tree                 $tree
      * @param array<string,string> $params
      *
-     * @return Collection<int,object>
+     * @return Collection<object{xref:string,type:string}>|IlluminateCollection<int,object>
      */
-    public function recordsToFix(Tree $tree, array $params): Collection
+    public function recordsToFixGeneric(Tree $tree, array $params): Collection|IlluminateCollection
     {
+        $empty_collection = version_compare(Webtrees::VERSION, '2.3', '>=') ? new Collection : new IlluminateCollection;
+
         $current_gedcom_filters = [
             $params[self::VAR_GEDOCM_FILTER . '1'],
             $params[self::VAR_GEDOCM_FILTER . '2'],
@@ -1023,7 +1025,7 @@ class DownloadGedcomWithURL extends AbstractModule implements
         $sources      = $this->sourcesToFixQuery($tree, $params)->pluck('s_id');
         $submitters   = $this->submittersToFixQuery($tree, $params)->pluck('o_id');
 
-        $records = new Collection();
+        $records = $empty_collection;
 
         //Header
         $header = new stdClass;
@@ -1073,7 +1075,7 @@ class DownloadGedcomWithURL extends AbstractModule implements
                 return $x->xref <=> $y->xref;
             });
 
-        $records_to_fix = new Collection();
+        $records_to_fix = $empty_collection;
         $gedcom_factory = new GedcomRecordFactory();
 
         //Get filters
@@ -1091,7 +1093,7 @@ class DownloadGedcomWithURL extends AbstractModule implements
 
                 if ($this->isRecordCModifiedByFilters($gedcom_record, $this->gedcom_filters_in_data_fix)) {
 
-                    $records_to_fix->add($record);
+                    $records_to_fix->push($record);
                 }
             }
         }
@@ -1460,9 +1462,9 @@ class DownloadGedcomWithURL extends AbstractModule implements
      *
      * @param  Tree       $tree
      * @param  string     $privacy
-     * @return Collection
+     * @return IlluminateCollection
      */
-    private function getClippingsCartRecords(Tree $tree, string $privacy): Collection
+    private function getClippingsCartRecords(Tree $tree, string $privacy): IlluminateCollection
     {
         $cart = Session::get('cart');
         $cart = is_array($cart) ? $cart : [];
@@ -1470,7 +1472,7 @@ class DownloadGedcomWithURL extends AbstractModule implements
         $xrefs = array_keys($cart[$tree->name()] ?? []);
         $xrefs = array_map('strval', $xrefs); // PHP converts numeric keys to integers.
 
-        $records = new Collection();
+        $records = new IlluminateCollection();
 
         switch ($privacy) {
             case 'gedadmin':
@@ -1915,7 +1917,12 @@ class DownloadGedcomWithURL extends AbstractModule implements
             $action                    = Validator::parsedBody($request)->string('action', self::ACTION_DOWNLOAD);
 
             if ($action !== self::ACTION_CONVERT) {
-                $tree = $this->tree_service->all()[$tree_name];
+                if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+                    $tree = $this->tree_service->all()->array()[$tree_name] ?? null;
+                }
+                else {
+                    $tree = $this->tree_service->all()[$tree_name] ?? null;
+                }
             }
 
             $called_from               = Validator::parsedBody($request)->string('called_from', self::CALLED_FROM_CONTROL_PANEL);
@@ -2466,7 +2473,7 @@ class DownloadGedcomWithURL extends AbstractModule implements
                     if ($source === 'client') {
                         //Create a response from the filtered data
                         return $this->filtered_gedcom_export_service->filteredDownloadResponse(
-                            $tree, true, $encoding, $privacy, $line_endings, $filename_converted, $extension_converted, $format, [], $params, new Collection($gedcom_records));
+                            $tree, true, $encoding, $privacy, $line_endings, $filename_converted, $extension_converted, $format, [], $params, new IlluminateCollection($gedcom_records));
                     }
                     else {
                         //Download to the server
@@ -2476,7 +2483,7 @@ class DownloadGedcomWithURL extends AbstractModule implements
                         try {
                             //Create a stream from the filtered data
                             $resource = $this->filtered_gedcom_export_service->filteredResource(
-                                $tree, true, $encoding, $privacy, $line_endings, $filename_converted, $format, [], [], new Collection($gedcom_records));
+                                $tree, true, $encoding, $privacy, $line_endings, $filename_converted, $format, [], [], new IlluminateCollection($gedcom_records));
 
                             $this->root_filesystem->writeStream($export_filename, $resource);
 
@@ -2510,7 +2517,7 @@ class DownloadGedcomWithURL extends AbstractModule implements
 
                     //Create a stream from the filtered data
                     $resource = $this->filtered_gedcom_export_service->filteredResource(
-                        $tree, true, $encoding, $privacy, $line_endings, $filename, $format, [], [], new Collection($gedcom_records));
+                        $tree, true, $encoding, $privacy, $line_endings, $filename, $format, [], [], new IlluminateCollection($gedcom_records));
 
                     try {
                         $file_info = $this->evaluateFilename($filename, $action, $format);

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ExtendedImportExport for webtrees 2\n"
-"POT-Creation-Date: 2026-08-18 06:06+0200\n"
+"POT-Creation-Date: 2026-12-05 10:01+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../..\n"
 "X-Poedit-KeywordsList: translate\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -133,20 +133,15 @@ msgid "The %s method of the used GEDCOM filter (%s) throws a PHP error"
 msgstr ""
 "Die %s Methode des genutzten GEDCOM -Filters (%s) erzeugt einen PHP-Fehler"
 
-#: ConvertGedcomPage.php:93 DownloadGedcomWithURL.php:1987
-#: ExportGedcomPage.php:111 ImportGedcomPage.php:93 SelectionPage.php:108
-msgid "Access denied. The user needs to be an administrator."
-msgstr "Zugriff verweigert. Der Benutzer muss Administrator sein."
-
-#: ConvertGedcomPage.php:125
+#: ConvertGedcomPage.php:117
 msgid "GEDCOM Conversion"
 msgstr "GEDCOM-Konvertierung"
 
-#: DownloadGedcomWithURL.php:345
+#: DownloadGedcomWithURL.php:340
 msgid "Extended Import/Export"
 msgstr "Erweiterter Import/Export"
 
-#: DownloadGedcomWithURL.php:358
+#: DownloadGedcomWithURL.php:353
 msgid ""
 "A custom module for advanced GEDCOM import, export, and filter operations. "
 "The module also supports remote downloads/uploads/filters via URL requests."
@@ -155,7 +150,7 @@ msgstr ""
 "Filter Operationen. Das Modul unterstützt zusätzlich Remote-Downloads/-"
 "Uploads/-Filter mittels URL-Aufrufen."
 
-#: DownloadGedcomWithURL.php:476
+#: DownloadGedcomWithURL.php:471
 msgid ""
 "The provided secret key is too short. Please provide a minimum length of 8 "
 "characters."
@@ -163,7 +158,7 @@ msgstr ""
 "Der angegebene Autorisierungs-Schlüssel ist zu kurz. Bitte geben Sie "
 "mindestens eine Länge von 8 Zeichen ein."
 
-#: DownloadGedcomWithURL.php:482
+#: DownloadGedcomWithURL.php:477
 msgid ""
 "The provided secret key contains characters, which are not accepted. Please "
 "provide a different key."
@@ -172,7 +167,7 @@ msgstr ""
 "nicht akzeptiert werden. Bitte geben Sie einen anderen Autorisierungs-"
 "Schlüssel ein."
 
-#: DownloadGedcomWithURL.php:512
+#: DownloadGedcomWithURL.php:507
 #, php-format
 msgid ""
 "The folder settings could not be saved, because the folder \"%s\" does not "
@@ -181,12 +176,12 @@ msgstr ""
 "Die Einstellungen für den Ordner konnten nicht gespeichert werden, weil der "
 "Ordner \"%s\" nicht existiert."
 
-#: DownloadGedcomWithURL.php:541
+#: DownloadGedcomWithURL.php:536
 #, php-format
 msgid "The preferences for the module \"%s\" were updated."
 msgstr "Die Einstellungen für das Modul \"%s\" wurden aktualisiert."
 
-#: DownloadGedcomWithURL.php:635
+#: DownloadGedcomWithURL.php:630
 #: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:206
 #, php-format
 msgid ""
@@ -196,7 +191,7 @@ msgstr ""
 "Die Einstellungen für das Erweiterungsmodul \"%s\" wurden auf die neue Modul-"
 "Version %s aktualisiert."
 
-#: DownloadGedcomWithURL.php:688
+#: DownloadGedcomWithURL.php:683
 #, php-format
 msgid ""
 "The preferences for the custom module %s were imported from the earlier "
@@ -205,7 +200,7 @@ msgstr ""
 "Die Einstellungen für das Erweiterungsmodul %s wurden von der früheren Modul-"
 "Version %s importiert."
 
-#: DownloadGedcomWithURL.php:715
+#: DownloadGedcomWithURL.php:710
 #, php-format
 msgid ""
 "The preferences for the default GEDCOM filter were reset to \"none\", "
@@ -214,27 +209,27 @@ msgstr ""
 "Die Voreinstellung für den GEDCOM-Filter wurden auf \"keine\" zurückgesetzt, "
 "weil der ausgewählte GEDCOM-Filter %s nicht gefunden wurde"
 
-#: DownloadGedcomWithURL.php:804
+#: DownloadGedcomWithURL.php:806
 msgid "A compilation error was detected in the following GEDCOM filter"
 msgstr "In folgendem Export-Filter wurde ein Kompilierungs-Fehler erkannt"
 
-#: DownloadGedcomWithURL.php:805
+#: DownloadGedcomWithURL.php:807
 msgid "line"
 msgstr "Zeile"
 
-#: DownloadGedcomWithURL.php:805
+#: DownloadGedcomWithURL.php:807
 msgid "error message"
 msgstr "Fehlermeldung"
 
-#: DownloadGedcomWithURL.php:844
+#: DownloadGedcomWithURL.php:846
 msgid "No filter"
 msgstr "Kein Filter"
 
-#: DownloadGedcomWithURL.php:864 DownloadGedcomWithURL.php:1280
+#: DownloadGedcomWithURL.php:866 DownloadGedcomWithURL.php:1284
 msgid "The GEDCOM filter was not found"
 msgstr "Der GEDCOM-Filter wurde nicht gefunden"
 
-#: DownloadGedcomWithURL.php:902
+#: DownloadGedcomWithURL.php:904
 #, php-format
 msgid ""
 "The include hierarchy for GEDCOM filters exceeds the maximum level of %s "
@@ -243,7 +238,7 @@ msgstr ""
 "Die Include-Hierarchie für Export-Filter überschreitet die maximale Schwelle "
 "von %s Includes."
 
-#: DownloadGedcomWithURL.php:906
+#: DownloadGedcomWithURL.php:908
 msgid ""
 "The following GEDCOM filter might cause a loop in the include structure, "
 "because it was detected more than once in the include hierarchy"
@@ -252,42 +247,46 @@ msgstr ""
 "Include-Struktur, weil der Filter mehr als einmal in der Include-Hierarchie "
 "detektiert wurde"
 
-#: DownloadGedcomWithURL.php:909
+#: DownloadGedcomWithURL.php:911
 msgid "Please check the include structure of the selected GEDCOM filters."
 msgstr ""
 "Bitte überprüfen Sie die Include-Struktur der ausgewählten Export-Filter."
 
-#: DownloadGedcomWithURL.php:1546 DownloadGedcomWithURL.php:1607
+#: DownloadGedcomWithURL.php:1551 DownloadGedcomWithURL.php:1612
 msgid "Invalid GEDBAS API key"
 msgstr "Ungültiger GEDBAS API-Schlüssel"
 
-#: DownloadGedcomWithURL.php:1550 DownloadGedcomWithURL.php:2063
+#: DownloadGedcomWithURL.php:1555 DownloadGedcomWithURL.php:2124
 #, php-format
 msgid "GEDBAS Id does not contain an Integer: %s"
 msgstr "Die GEDBAS Id enthält keinen Integer-Wert: %s"
 
-#: DownloadGedcomWithURL.php:1554
+#: DownloadGedcomWithURL.php:1559
 msgid "Invalid file name for GEDBAS upload"
 msgstr "Ungültiger Dateiname für das Hochladen zu GEDBAS"
 
-#: DownloadGedcomWithURL.php:1814 DownloadGedcomWithURL.php:1824
+#: DownloadGedcomWithURL.php:1870 DownloadGedcomWithURL.php:1880
 msgid "Tree not found"
 msgstr "Stammbaum nicht gefunden"
 
-#: DownloadGedcomWithURL.php:1895
+#: DownloadGedcomWithURL.php:1956
 msgid "Internal module error: Neither GET nor POST request received."
 msgstr "Interner Modul-Fehler: Weder GET- noch POST-Request empfangen."
 
-#: DownloadGedcomWithURL.php:1955 DownloadGedcomWithURL.php:2232
+#: DownloadGedcomWithURL.php:2016 DownloadGedcomWithURL.php:2350
 msgid "Error during communication with GEDBAS"
 msgstr "Fehler bei der Kommunikation mit GEDBAS"
 
-#: DownloadGedcomWithURL.php:1980
+#: DownloadGedcomWithURL.php:2041
 msgid "Access denied. The user needs to be a manager of the tree."
 msgstr ""
 "Zugriff verweigert. Der Benutzer muss Verwalter für den Stammbaum sein."
 
-#: DownloadGedcomWithURL.php:2001
+#: DownloadGedcomWithURL.php:2048
+msgid "Access denied. The user needs to be an administrator."
+msgstr "Zugriff verweigert. Der Benutzer muss Administrator sein."
+
+#: DownloadGedcomWithURL.php:2062
 msgid ""
 "No key provided. For checking of the access rights, it is mandatory to "
 "provide a key as parameter in the URL."
@@ -296,7 +295,7 @@ msgstr ""
 "ist die Angabe eines Autorisierungs-Schlüssels als URL-Parameter "
 "erforderlich."
 
-#: DownloadGedcomWithURL.php:2005
+#: DownloadGedcomWithURL.php:2066
 msgid ""
 "No secret key defined. Please define secret key in the module settings: "
 "Control Panel / Modules / All Modules / "
@@ -305,133 +304,133 @@ msgstr ""
 "Autorisierungs-Schlüssel in den Modul-Einstellungen: Verwaltung / Module / "
 "Alle Module / "
 
-#: DownloadGedcomWithURL.php:2009
+#: DownloadGedcomWithURL.php:2070
 msgid "Key not accepted. Access denied."
 msgstr "Autorisierungs-Schlüssel nicht akzeptiert. Zugriff verweigert."
 
-#: DownloadGedcomWithURL.php:2013
+#: DownloadGedcomWithURL.php:2074
 msgid "Key (encrypted) not accepted. Access denied."
 msgstr ""
 "Autorisierungs-Schlüssel (verschlüsselt) nicht akzeptiert. Zugriff "
 "verweigert."
 
-#: DownloadGedcomWithURL.php:2029
+#: DownloadGedcomWithURL.php:2090
 msgid "Privacy level not accepted"
 msgstr "Wert für Datenschutzeinstellungen nicht akzeptiert"
 
-#: DownloadGedcomWithURL.php:2033
+#: DownloadGedcomWithURL.php:2094
 msgid "Export format not accepted"
 msgstr "Export-Format nicht akzeptiert"
 
-#: DownloadGedcomWithURL.php:2037
+#: DownloadGedcomWithURL.php:2098
 msgid "Encoding not accepted"
 msgstr "Zeichencodierung nicht akzeptiert"
 
-#: DownloadGedcomWithURL.php:2041
+#: DownloadGedcomWithURL.php:2102
 msgid "Action not accepted"
 msgstr "Angeforderte Aktion nicht akzeptiert"
 
-#: DownloadGedcomWithURL.php:2045
+#: DownloadGedcomWithURL.php:2106
 msgid "Line endings not accepted"
 msgstr "Angabe bzgl. Zeilenenden nicht akzeptiert"
 
-#: DownloadGedcomWithURL.php:2049
+#: DownloadGedcomWithURL.php:2110
 msgid "Time stamp setting not accepted"
 msgstr "Einstellung zum Zeitstempel nicht akzeptiert"
 
-#: DownloadGedcomWithURL.php:2053
+#: DownloadGedcomWithURL.php:2114
 msgid "No file name provided for the requested GEDCOM conversion"
 msgstr "Kein Dateiname für die angeforderte GEDCOM-Konvertierung übergeben"
 
-#: DownloadGedcomWithURL.php:2059 DownloadGedcomWithURL.php:2063
-#: DownloadGedcomWithURL.php:2067
+#: DownloadGedcomWithURL.php:2120 DownloadGedcomWithURL.php:2124
+#: DownloadGedcomWithURL.php:2128
 msgid "Error during GEDBAS upload."
 msgstr "Fehler beim Hochladen zu GEDBAS."
 
-#: DownloadGedcomWithURL.php:2059
+#: DownloadGedcomWithURL.php:2120
 msgid "Empty GEDBAS API key."
 msgstr "Leerer GEDBAS API-Schlüssel."
 
-#: DownloadGedcomWithURL.php:2067
+#: DownloadGedcomWithURL.php:2128
 msgid "No filename provided."
 msgstr "Kein Dateiname angegeben."
 
-#: DownloadGedcomWithURL.php:2175 DownloadGedcomWithURL.php:2235
-#: DownloadGedcomWithURL.php:2385
+#: DownloadGedcomWithURL.php:2293 DownloadGedcomWithURL.php:2353
+#: DownloadGedcomWithURL.php:2503
 #, php-format
 msgid "The file %s could not be created."
 msgstr "Die Datei %s konnte nicht erzeugt werden."
 
-#: DownloadGedcomWithURL.php:2179
+#: DownloadGedcomWithURL.php:2297
 #, php-format
 msgid "The family tree \"%s\" was sucessfully exported to: %s"
 msgstr "Der Stammbaum \"%s\" wurde erfolgreich exportiert nach: %s"
 
-#: DownloadGedcomWithURL.php:2187
+#: DownloadGedcomWithURL.php:2305
 msgid "Remote URL requests to save GEDCOM files to the server are not allowed."
 msgstr ""
 "Remote-Aufrufe mittels URL, um GEDCOM-Dateien auf dem Server zu speichern, "
 "sind nicht erlaubt."
 
-#: DownloadGedcomWithURL.php:2188 DownloadGedcomWithURL.php:2206
-#: DownloadGedcomWithURL.php:2258 DownloadGedcomWithURL.php:2392
-#: DownloadGedcomWithURL.php:2447
+#: DownloadGedcomWithURL.php:2306 DownloadGedcomWithURL.php:2324
+#: DownloadGedcomWithURL.php:2376 DownloadGedcomWithURL.php:2510
+#: DownloadGedcomWithURL.php:2565
 msgid "Please check the module settings in the control panel."
 msgstr "Bitte überprüfen Sie die Modul-Einstellungen in der Verwaltung."
 
-#: DownloadGedcomWithURL.php:2205
+#: DownloadGedcomWithURL.php:2323
 msgid ""
 "Remote URL requests to download GEDCOM files from the server are not allowed."
 msgstr ""
 "Remote-Aufrufe mittels URL, um GEDCOM-Dateien herunterzuladen, sind nicht "
 "erlaubt."
 
-#: DownloadGedcomWithURL.php:2250
+#: DownloadGedcomWithURL.php:2368
 #, php-format
 msgid "The family tree \"%s\" was sucessfully uploaded to GEDBAS"
 msgstr "Der Stammbaum \"%s\" wurde erfolgreich zu GEDBAS hochgeladen"
 
-#: DownloadGedcomWithURL.php:2257
+#: DownloadGedcomWithURL.php:2375
 msgid "Remote URL requests to upload GEDCOM files to GEDBAS are disabled."
 msgstr ""
 "Remote-URL-Anfragen zum Hochladen von GEDCOM-Dateien nach GEDBAS sind "
 "deaktiviert."
 
-#: DownloadGedcomWithURL.php:2281 DownloadGedcomWithURL.php:2305
+#: DownloadGedcomWithURL.php:2399 DownloadGedcomWithURL.php:2423
 #, php-format
 msgid "Unable to read file \"%s\"."
 msgstr "Die Datei \"%s\" konnte nicht eingelesen werden."
 
-#: DownloadGedcomWithURL.php:2319
+#: DownloadGedcomWithURL.php:2437
 #, php-format
 msgid "No data imported from file \"%s\". The file might be empty."
 msgstr ""
 "Es wurden keine Daten aus der Datei \"%s\" importiert. Die Datei ist "
 "möglicherweise leer."
 
-#: DownloadGedcomWithURL.php:2323
+#: DownloadGedcomWithURL.php:2441
 #, php-format
 msgid "The file \"%s\" was sucessfully uploaded for the family tree \"%s\""
 msgstr ""
 "Die Datei \"%s\" für den Stammbaum \"%s\" wurde erfolgreich hochgeladen"
 
-#: DownloadGedcomWithURL.php:2372
+#: DownloadGedcomWithURL.php:2490
 #, php-format
 msgid "The GEDCOM file \"%s\" was successfully converted to: %s"
 msgstr "Die GEDCOM-Datei \"%s\" wurde erfolgreich konvertiert nach: %s"
 
-#: DownloadGedcomWithURL.php:2391
+#: DownloadGedcomWithURL.php:2509
 msgid ""
 "Remote URL requests to convert GEDCOM files on the server are not allowed."
 msgstr ""
 "Remote-Aufrufe mittels URL, um GEDCOM-Dateien auf dem Server zu "
 "konvertieren, sind nicht erlaubt."
 
-#: DownloadGedcomWithURL.php:2420
+#: DownloadGedcomWithURL.php:2538
 msgid "The tree was successfully imported."
 msgstr "Der Stammbaum wurde erfolgreich importiert."
 
-#: DownloadGedcomWithURL.php:2421
+#: DownloadGedcomWithURL.php:2539
 msgid ""
 "The tree was imported. However, some of the records were removed due to "
 "creating the following errors"
@@ -439,18 +438,18 @@ msgstr ""
 "Der Stammbaum wurde importiert. Einige der Datensätze wurden jedoch "
 "entfernt, da sie zu folgenden Fehlern führten"
 
-#: DownloadGedcomWithURL.php:2446
+#: DownloadGedcomWithURL.php:2564
 msgid ""
 "Remote URL requests to upload GEDCOM files to the server are not allowed."
 msgstr ""
 "Remote-Aufrufe mittels URL, um GEDCOM-Dateien hochzuladen, sind nicht "
 "erlaubt."
 
-#: DownloadGedcomWithURL.php:2453
+#: DownloadGedcomWithURL.php:2571
 msgid "Reached end of request handle without proper response"
 msgstr "Ende des Request-Handles ohne ordnungsgemäße Antwort erreicht"
 
-#: ExportGedcomPage.php:117 ImportGedcomPage.php:99 SelectionPage.php:114
+#: ExportGedcomPage.php:117 ImportGedcomPage.php:99 SelectionPage.php:113
 #, php-format
 msgid ""
 "The current user does not have sufficient rights to access trees with the "
@@ -463,15 +462,15 @@ msgstr ""
 msgid "Extended GEDCOM Export"
 msgstr "Erweiterter GEDCOM-Export"
 
-#: FilteredGedcomExportService.php:862
+#: FilteredGedcomExportService.php:960
 msgid "The following GEDCOM structure could not be matched"
 msgstr "Die folgende GEDCOM-Struktur konnte nicht zugeordnet werden"
 
-#: FilteredGedcomExportService.php:1037
+#: FilteredGedcomExportService.php:1135
 msgid "Error during a regular expression replacement."
 msgstr "Fehler während einer Ersetzung durch einen regulären Ausdruck."
 
-#: FilteredGedcomExportService.php:1208
+#: FilteredGedcomExportService.php:1306
 msgid ""
 "Fatal error: Too many iterations while removing empty and unlinked records."
 msgstr ""
@@ -482,7 +481,7 @@ msgstr ""
 msgid "Extended GEDCOM Import"
 msgstr "Erweiterter GEDCOM-Import"
 
-#: SelectionPage.php:124
+#: SelectionPage.php:123
 msgid "Extended GEDCOM Import/Export"
 msgstr "Erweiterter GEDCOM-Import/Export"
 
@@ -510,7 +509,7 @@ msgstr "Census-Markup von webtrees 1.7 in Markdown umwandeln"
 msgid "Example GEDCOM filter"
 msgstr "Beispiel für GEDCOM-Filter"
 
-#: resources/filter/GEDCOM_7_GedcomFilter.php:211
+#: resources/filter/GEDCOM_7_GedcomFilter.php:213
 msgid "GEDCOM 7 conversion"
 msgstr "GEDCOM 7 Konvertierung"
 
@@ -603,10 +602,6 @@ msgstr ""
 "Fehler beim Versuch, das Erweiterungsmodul \"%s\" auf die neue Modulversion "
 "%s zu aktualisieren:"
 
-#: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:255
-msgid "Error"
-msgstr ""
-
 #: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:257
 #, php-format
 msgid ""
@@ -625,32 +620,32 @@ msgstr ""
 msgid "Custom module"
 msgstr "Erweiterungsmodul"
 
-#: resources/views/convert.phtml:41
+#: resources/views/convert.phtml:42
 msgid "Select a GEDCOM file"
 msgstr "Wählen Sie eine GEDCOM-Datei"
 
-#: resources/views/convert.phtml:46 resources/views/import.phtml:51
+#: resources/views/convert.phtml:47 resources/views/import.phtml:51
 msgid "A file on your computer"
 msgstr "Eine Datei auf Ihrem Rechner"
 
-#: resources/views/convert.phtml:55 resources/views/import.phtml:60
+#: resources/views/convert.phtml:56 resources/views/import.phtml:60
 msgid "A file on the server"
 msgstr "Eine Datei auf dem Server"
 
-#: resources/views/convert.phtml:81
+#: resources/views/convert.phtml:82
 msgid "Conversion settings"
 msgstr "Einstellungen für Konvertierung"
 
-#: resources/views/convert.phtml:127 resources/views/export.phtml:174
+#: resources/views/convert.phtml:128 resources/views/export.phtml:174
 msgid "Other format (i.e. use extension of filename)"
 msgstr ""
 "Anderes Format (d.h. die Dateierweiterung aus dem Dateinamen wird genutzt)"
 
-#: resources/views/convert.phtml:135
+#: resources/views/convert.phtml:136
 msgid "Filename (converted)"
 msgstr "Dateiname (konvertiert)"
 
-#: resources/views/convert.phtml:144 resources/views/export.phtml:191
+#: resources/views/convert.phtml:145 resources/views/export.phtml:191
 msgid ""
 "The file extension will be added (or overruled) according to the selected "
 "format. Select \"Other format\" to use the extension, which is provided "
@@ -660,32 +655,32 @@ msgstr ""
 "überschrieben). Wählen Sie \"Anderes Format\" um diejenige "
 "Dateierweiterungen zu nutzen, welche im Dateinamen enthalten ist."
 
-#: resources/views/convert.phtml:182 resources/views/export.phtml:244
+#: resources/views/convert.phtml:183 resources/views/export.phtml:244
 msgid "Time stamp"
 msgstr "Zeitstempel"
 
-#: resources/views/convert.phtml:187 resources/views/export.phtml:249
-#: resources/views/settings.phtml:439
+#: resources/views/convert.phtml:188 resources/views/export.phtml:249
+#: resources/views/settings.phtml:437
 msgid "No time stamp"
 msgstr "Kein Zeitstempel"
 
-#: resources/views/convert.phtml:188 resources/views/export.phtml:250
-#: resources/views/settings.phtml:440
+#: resources/views/convert.phtml:189 resources/views/export.phtml:250
+#: resources/views/settings.phtml:438
 msgid "Prefix time stamp"
 msgstr "Prefix Zeitstempel"
 
-#: resources/views/convert.phtml:189 resources/views/export.phtml:251
-#: resources/views/settings.phtml:441
+#: resources/views/convert.phtml:190 resources/views/export.phtml:251
+#: resources/views/settings.phtml:439
 msgid "Postfix time stamp"
 msgstr "Postfix Zeitstempel"
 
-#: resources/views/convert.phtml:197 resources/views/export.phtml:337
+#: resources/views/convert.phtml:198 resources/views/export.phtml:337
 #: resources/views/import.phtml:137
 msgid "Select GEDCOM filters"
 msgstr "Selektieren Sie GEDCOM-Filter"
 
-#: resources/views/convert.phtml:201 resources/views/convert.phtml:213
-#: resources/views/convert.phtml:225 resources/views/export.phtml:341
+#: resources/views/convert.phtml:202 resources/views/convert.phtml:214
+#: resources/views/convert.phtml:226 resources/views/export.phtml:341
 #: resources/views/export.phtml:353 resources/views/export.phtml:365
 #: resources/views/import.phtml:141 resources/views/import.phtml:153
 #: resources/views/import.phtml:165
@@ -693,7 +688,7 @@ msgstr "Selektieren Sie GEDCOM-Filter"
 msgid "Gedcom filter %s"
 msgstr "GEDCOM-Filter %s"
 
-#: resources/views/convert.phtml:240
+#: resources/views/convert.phtml:241
 msgid "Convert GEDCOM file"
 msgstr "GEDCOM-Datei konvertieren"
 
@@ -809,7 +804,7 @@ msgstr ""
 msgid "Import GEDCOM file"
 msgstr "GEDCOM-Datei importieren"
 
-#: resources/views/options.phtml:23 resources/views/selection.phtml:106
+#: resources/views/options.phtml:23 resources/views/selection.phtml:105
 msgid "Datafix using GEDCOM filters"
 msgstr "Datenkorrektur mit Hilfe von GEDCOM-Filtern"
 
@@ -837,43 +832,43 @@ msgstr "GEDCOM-Filter %s"
 msgid "Select a GEDCOM filter"
 msgstr "Selektieren Sie ein GEDCOM-Filter"
 
-#: resources/views/selection.phtml:40
+#: resources/views/selection.phtml:39
 msgid "Select a tree"
 msgstr "Wählen Sie einen Stammbaum"
 
-#: resources/views/selection.phtml:57
+#: resources/views/selection.phtml:56
 msgid "GEDCOM Import"
 msgstr "GEDCOM-Import"
 
-#: resources/views/selection.phtml:72
+#: resources/views/selection.phtml:71
 msgid "GEDCOM Export: Tree"
 msgstr "GEDCOM-Export: Stammbaum"
 
-#: resources/views/selection.phtml:87
+#: resources/views/selection.phtml:86
 msgid "GEDCOM Export: Clippings cart"
 msgstr "GEDCOM-Export: Sammelbehälter"
 
-#: resources/views/settings.phtml:76
+#: resources/views/settings.phtml:74
 msgid "Control panel"
 msgstr "Verwaltung"
 
-#: resources/views/settings.phtml:82
+#: resources/views/settings.phtml:80
 msgid "Usage of GEDCOM filters"
 msgstr "Einsatz von GEDCOM-Filtern"
 
-#: resources/views/settings.phtml:85
+#: resources/views/settings.phtml:83
 msgid "Select GEDCOM import/export/conversion/datafix"
 msgstr "Auswahl von GEDCOM Import/Export/Konvertierung/Datenkorrektur"
 
-#: resources/views/settings.phtml:93
+#: resources/views/settings.phtml:91
 msgid "Settings for List Menu"
 msgstr "Einstellungen für das Listen-Menü"
 
-#: resources/views/settings.phtml:98
+#: resources/views/settings.phtml:96
 msgid "Show menu item in list menu"
 msgstr "Menü-Eintrag im Listen-Menü anzeigen"
 
-#: resources/views/settings.phtml:103
+#: resources/views/settings.phtml:101
 #, php-format
 msgid ""
 "If this option is selected, a link to the %s page will be shown as a list "
@@ -882,15 +877,15 @@ msgstr ""
 "Beim Auswählen dieser Option, wird ein Link zur %s Seite als Menüeintrag im "
 "Listen-Menü angezeigt."
 
-#: resources/views/settings.phtml:110
+#: resources/views/settings.phtml:108
 msgid "Settings for GEDBAS"
 msgstr "Einstellungen für GEDBAS"
 
-#: resources/views/settings.phtml:115
+#: resources/views/settings.phtml:113
 msgid "Allow GEDBAS upload"
 msgstr "GEDBAS-Upload erlauben"
 
-#: resources/views/settings.phtml:120
+#: resources/views/settings.phtml:118
 msgid ""
 "If this option is selected, an upload of GEDCOM files to the GEDBAS database "
 "will be enabled. This allows to select \"GEDBAS upload\" as an export action "
@@ -900,15 +895,15 @@ msgstr ""
 "die GEDBAS-Datenbank erlaubt. Diese Einstellung ermöglicht es, \"Hochladen "
 "zu GEDBAS\" als Export-Aktion im erweiterten GEDCOM-Export auszuwählen."
 
-#: resources/views/settings.phtml:128
+#: resources/views/settings.phtml:126
 msgid "GEDBAS description"
 msgstr "Beschreibung für GEDBAS"
 
-#: resources/views/settings.phtml:131
+#: resources/views/settings.phtml:129
 msgid "Use note from GEDCOM header (HEAD:NOTE)"
 msgstr "Notiz aus dem GEDOM-Kopfbereich (HEAD:NOTE) benutzen"
 
-#: resources/views/settings.phtml:133
+#: resources/views/settings.phtml:131
 msgid ""
 "If this option is selected, a note included in the GEDCOM header will be "
 "used as the tree description during a GEDBAS upload. Otherwise, the title of "
@@ -918,27 +913,27 @@ msgstr ""
 "Header enthaltene Notiz als Stammbaum-Beschreibung verwendet. Andernfalls "
 "wird der Titel des Baums verwendet."
 
-#: resources/views/settings.phtml:140
+#: resources/views/settings.phtml:138
 msgid "URL for Remote Requests"
 msgstr "URL für Remote-Anfragen"
 
-#: resources/views/settings.phtml:144
+#: resources/views/settings.phtml:142
 msgid "Remote URL"
 msgstr "Remote URL"
 
-#: resources/views/settings.phtml:154
+#: resources/views/settings.phtml:152
 msgid "Remote URL with authorization key"
 msgstr "Remote URL mit Autorisierungs-Schlüssel"
 
-#: resources/views/settings.phtml:164
+#: resources/views/settings.phtml:162
 msgid "Example URL for the GEDCOM download of a tree"
 msgstr "Beispiel-URL für das Herunterladen der GEDCOM-Datei eines Stammbaums"
 
-#: resources/views/settings.phtml:173
+#: resources/views/settings.phtml:171
 msgid "Settings for Remote Requests via URL"
 msgstr "Einstellungen für Remote-Anfragen über URL"
 
-#: resources/views/settings.phtml:177
+#: resources/views/settings.phtml:175
 msgid ""
 "Currently, remote downloading of GEDCOM files is allowed. Please note that "
 "everyone with access to the authorization key, can download/upload/save "
@@ -949,18 +944,18 @@ msgstr ""
 "Dateien von/zu Ihrer webtrees-Installation herunterladen/hochladen/speichern "
 "kann."
 
-#: resources/views/settings.phtml:183
+#: resources/views/settings.phtml:181
 msgid "Allow remote requests via URL to download GEDCOM files"
 msgstr ""
 "Remote-Anfragen mittels URL zum Herunterladen von GEDCOM-Dateien erlauben"
 
-#: resources/views/settings.phtml:186 resources/views/settings.phtml:199
-#: resources/views/settings.phtml:217 resources/views/settings.phtml:230
-#: resources/views/settings.phtml:243
+#: resources/views/settings.phtml:184 resources/views/settings.phtml:197
+#: resources/views/settings.phtml:215 resources/views/settings.phtml:228
+#: resources/views/settings.phtml:241
 msgid "Allow"
 msgstr "Erlauben"
 
-#: resources/views/settings.phtml:188
+#: resources/views/settings.phtml:186
 msgid ""
 "By selecting this option, it is possible to activate remote downloads by "
 "calling an URL."
@@ -968,13 +963,13 @@ msgstr ""
 "Durch Auswahl dieser Option, ist es möglich, Remote-Downloads mittels Aufruf "
 "über URL zu aktivieren."
 
-#: resources/views/settings.phtml:196
+#: resources/views/settings.phtml:194
 msgid "Allow remote requests via URL to save GEDCOM files to the server"
 msgstr ""
 "Remote-Anfragen mittels URL zum Speichern von GEDCOM-Dateien auf dem Server "
 "erlauben"
 
-#: resources/views/settings.phtml:201
+#: resources/views/settings.phtml:199
 msgid ""
 "By selecting this option, it is possible to activate remote requests to save "
 "GEDCOM files on the server via calling an URL."
@@ -982,7 +977,7 @@ msgstr ""
 "Durch Auswahl dieser Option, ist es möglich, Remote-Aufrufe mittels URL zum "
 "Speichern von GEDCOM-Dateien auf dem Server zu aktivieren."
 
-#: resources/views/settings.phtml:208
+#: resources/views/settings.phtml:206
 msgid ""
 "Currently, remote uploading of GEDCOM files is allowed. Please note that "
 "everyone with access to the authorization key, can download/upload/save "
@@ -992,11 +987,11 @@ msgstr ""
 "Sie, dass jeder mit Zugriff auf den Autorisierungs-Schlüssel GEDCOM-Dateien "
 "von/zu Ihrer webtrees-Installation herunterladen/hochladen/speichern kann."
 
-#: resources/views/settings.phtml:214
+#: resources/views/settings.phtml:212
 msgid "Allow remote requests via URL to upload GEDCOM files"
 msgstr "Remote-Anfragen mittels URL zum Hochladen von GEDCOM-Dateien erlauben"
 
-#: resources/views/settings.phtml:219
+#: resources/views/settings.phtml:217
 msgid ""
 "By selecting this option, it is possible to activate remote uploads via "
 "calling an URL."
@@ -1004,13 +999,13 @@ msgstr ""
 "Durch Auswahl dieser Option, ist es möglich, Remote-Uploads mittels Aufruf "
 "über URL zu aktivieren."
 
-#: resources/views/settings.phtml:227
+#: resources/views/settings.phtml:225
 msgid "Allow remote requests via URL to convert GEDCOM files on the server"
 msgstr ""
 "Remote-Anfragen mittels URL zum Konvertieren von GEDCOM-Dateien auf dem "
 "Server erlauben"
 
-#: resources/views/settings.phtml:232
+#: resources/views/settings.phtml:230
 msgid ""
 "By selecting this option, it is possible to activate remote conversion of "
 "GEDCOM files on the server via calling an URL."
@@ -1018,12 +1013,12 @@ msgstr ""
 "Durch Auswahl dieser Option, ist es möglich, Remote-Aufrufe mittels URL zur "
 "Konvertierung von GEDCOM-Dateien auf dem Server zu aktivieren."
 
-#: resources/views/settings.phtml:240
+#: resources/views/settings.phtml:238
 msgid "Allow remote requests via URL to upload GEDCOM files to GEDBAS"
 msgstr ""
 "Remote-Anfragen per URL erlauben, um GEDCOM-Dateien zu GEDBAS hochzuladen"
 
-#: resources/views/settings.phtml:245
+#: resources/views/settings.phtml:243
 msgid ""
 "By selecting this option, it is possible to remotely trigger an upload of "
 "GEDCOM files to GEDBAS via calling an URL."
@@ -1031,18 +1026,18 @@ msgstr ""
 "Durch Auswahl dieser Option ist es möglich, per Fernzugriff GEDCOM-Dateien "
 "nach GEDBAS mittels Aufruf einer URL hochzuladen."
 
-#: resources/views/settings.phtml:252
+#: resources/views/settings.phtml:250
 msgid "Settings for the Authorization Key"
 msgstr "Einstellungen für den Autorisierungs-Schlüssel"
 
-#: resources/views/settings.phtml:254
+#: resources/views/settings.phtml:252
 msgid ""
 "An authorization key is needed if remote requests via URL shall be used."
 msgstr ""
 "Ein Autorisierungs-Schlüssel wird benötigt, wenn Remote-Anfragen über URL "
 "genutzt werden sollen."
 
-#: resources/views/settings.phtml:258
+#: resources/views/settings.phtml:256
 msgid ""
 "Currently, webtrees does not use the HTTPS protocol. It is urgently "
 "recommended to use HTTPS in order to ensure the encryption of the "
@@ -1056,7 +1051,7 @@ msgstr ""
 "Ändern von \"base_url\" in der \"config.ini.php\" Datei geändert werden. "
 "Aktuell startet \"base_url\" nicht mit \"https://\"."
 
-#: resources/views/settings.phtml:263
+#: resources/views/settings.phtml:261
 msgid ""
 "Currently, the authorization key is not encrypted. This option is less "
 "secure and should only be used in local environments with limited users. "
@@ -1067,7 +1062,7 @@ msgstr ""
 "begrenzten Benutzern verwendet werden. Andernfalls, aktivieren sie bitte die "
 "Verschlüsselung des Autorisierungs-Schlüssels."
 
-#: resources/views/settings.phtml:268
+#: resources/views/settings.phtml:266
 msgid ""
 "One of the options remote download/upload/save/convert is activated and the "
 "authorization key is empty or not available"
@@ -1075,11 +1070,11 @@ msgstr ""
 "Eine der Optionen Remote-Download/-Save/-Upload /-Konvertieren ist aktiviert "
 "und der Autorisierungs-Schlüssel ist leer oder nicht verfügbar"
 
-#: resources/views/settings.phtml:272
+#: resources/views/settings.phtml:270
 msgid "Current authorization key"
 msgstr "Aktueller Autorisierungs-Schlüssel"
 
-#: resources/views/settings.phtml:275
+#: resources/views/settings.phtml:273
 msgid ""
 "The authorization key cannot be shown, because encryption is activated. If "
 "you forgot the key, you have to create a new key."
@@ -1088,23 +1083,23 @@ msgstr ""
 "Verschlüsselung aktiviert ist. Wenn Sie den Schlüssel vergessen haben, "
 "müssen Sie einen neuen erzeugen."
 
-#: resources/views/settings.phtml:277
+#: resources/views/settings.phtml:275
 msgid "Authorization key has not been set yet"
 msgstr "Bisher wurde noch kein Autorisierungs-Schlüssel eingegeben"
 
-#: resources/views/settings.phtml:287
+#: resources/views/settings.phtml:285
 msgid "New authorization key"
 msgstr "Neuer Autorisierungs-Schlüssel"
 
-#: resources/views/settings.phtml:296
+#: resources/views/settings.phtml:294
 msgid "Activate encryption of the authorization key"
 msgstr "Verschlüsselung des Autorisierungs-Schlüssel aktivieren"
 
-#: resources/views/settings.phtml:299
+#: resources/views/settings.phtml:297
 msgid "Activate"
 msgstr "Aktivieren"
 
-#: resources/views/settings.phtml:301
+#: resources/views/settings.phtml:299
 msgid ""
 "The encryption of the authorization key is more secure, because the "
 "authorization key is not visible to anyone and also encrypted in the "
@@ -1117,15 +1112,15 @@ msgstr ""
 "Fall nicht mehr lesbar (z.B. für andere Administratoren) und kann auch nicht "
 "mehr wiederhergestellt werden, wenn er vergessen wurde."
 
-#: resources/views/settings.phtml:308
+#: resources/views/settings.phtml:306
 msgid "Setting for the Import/Export Folder on the webtrees Server"
 msgstr "Einstellung für den Import-/Export-Ordner auf dem webtrees Server"
 
-#: resources/views/settings.phtml:312
+#: resources/views/settings.phtml:310
 msgid "Folder name"
 msgstr "Ordnername"
 
-#: resources/views/settings.phtml:325
+#: resources/views/settings.phtml:323
 msgid ""
 "Currently, the folder to save is not a sub-directory of the webtrees data "
 "folder. It is highly recommended to use the webtrees data folder or a sub-"
@@ -1141,7 +1136,7 @@ msgstr ""
 "wählen, sind abgespeicherte GEDCOM-Dateien möglicherweise nicht gegen "
 "unautorisierten Zugriff geschützt."
 
-#: resources/views/settings.phtml:331
+#: resources/views/settings.phtml:329
 msgid ""
 "Relative path to a folder within the webtrees root path, where GEDCOM import/"
 "exports are saved. It is highly recommended to use the webtrees data folder "
@@ -1156,27 +1151,27 @@ msgstr ""
 "absichert. Die aktuellen Einstellungen (Verwaltung / Einstellungen Webseite) "
 "für das webtrees Installations- und Daten-Verzeichnis sind:"
 
-#: resources/views/settings.phtml:333
+#: resources/views/settings.phtml:331
 msgid "webtrees root folder"
 msgstr "webtrees Installations-Verzeichnis"
 
-#: resources/views/settings.phtml:336
+#: resources/views/settings.phtml:334
 msgid "webtrees data folder"
 msgstr "webtrees Daten-Verzeichnis"
 
-#: resources/views/settings.phtml:339
+#: resources/views/settings.phtml:337
 msgid "webtrees data folder (relative path)"
 msgstr "webtrees Daten-Verzeichnis (relativer Pfad)"
 
-#: resources/views/settings.phtml:342
+#: resources/views/settings.phtml:340
 msgid "webtrees data folder (setting in the control panel)"
 msgstr "webtrees Daten-Verzeichnis (Einstellung in der Verwaltung)"
 
-#: resources/views/settings.phtml:348
+#: resources/views/settings.phtml:346
 msgid "Default Settings for Gedcom Export"
 msgstr "Voreinstellungen für den GEDCOM-Export"
 
-#: resources/views/settings.phtml:350
+#: resources/views/settings.phtml:348
 msgid ""
 "These settings are used as default values for exports, e.g. if certain "
 "parameter values are not provided within the URL. By specifying the default "
@@ -1189,7 +1184,7 @@ msgstr ""
 "es aus, nur den Stammbaun und den Autorisierungs-Schlüssel in der URL zu "
 "übergeben."
 
-#: resources/views/settings.phtml:351
+#: resources/views/settings.phtml:349
 msgid ""
 "Any parameters provided in the URL of a remote download have a higher "
 "priority and will overrule the default settings."
@@ -1197,11 +1192,11 @@ msgstr ""
 "Parameter, welche über die URL eines Remote-Downloads übergeben werden, "
 "haben eine höhere Priorität und überstimmen die Voreinstellungen."
 
-#: resources/views/settings.phtml:355
+#: resources/views/settings.phtml:353
 msgid "Default privacy level"
 msgstr "Voreinstellung für Datenschutzeinstellung"
 
-#: resources/views/settings.phtml:367
+#: resources/views/settings.phtml:365
 msgid ""
 "Select the default privacy level. This privacy level will be chosen if no "
 "specific privacy level is provided as URL parameter."
@@ -1210,15 +1205,15 @@ msgstr ""
 "Einstellung wird genutzt, wenn keine spezifische Einstellung in der URL "
 "angegeben wird."
 
-#: resources/views/settings.phtml:375
+#: resources/views/settings.phtml:373
 msgid "Default export format"
 msgstr "Voreinstellung Exportformat"
 
-#: resources/views/settings.phtml:382 resources/views/settings.phtml:383
+#: resources/views/settings.phtml:380 resources/views/settings.phtml:381
 msgid "includes media files"
 msgstr "enthält Mediendateien"
 
-#: resources/views/settings.phtml:387 resources/views/settings.phtml:408
+#: resources/views/settings.phtml:385 resources/views/settings.phtml:406
 msgid ""
 "Select the default export format. This export format will be chosen if no "
 "specific export format is provided as URL parameter."
@@ -1226,15 +1221,15 @@ msgstr ""
 "Geben Sie die Voreinstellung für das Exportformat an. Dieses Exportformat "
 "wird genutzt, wenn kein spezifisches Exportformat in der URL angegeben wird."
 
-#: resources/views/settings.phtml:395
+#: resources/views/settings.phtml:393
 msgid "Default encoding"
 msgstr "Voreinstellung Zeichencodierung"
 
-#: resources/views/settings.phtml:416
+#: resources/views/settings.phtml:414
 msgid "Default ending"
 msgstr "Voreinstellung Zeilenenden"
 
-#: resources/views/settings.phtml:426
+#: resources/views/settings.phtml:424
 msgid ""
 "Select the default ending. This ending will be chosen if no specific ending "
 "is provided as URL parameter."
@@ -1243,11 +1238,11 @@ msgstr ""
 "werden genutzt, wenn keine spezifischen Zeilenenden in der URL angegeben "
 "werden."
 
-#: resources/views/settings.phtml:434
+#: resources/views/settings.phtml:432
 msgid "Default time stamp"
 msgstr "Voreinstellung für Zeitstempel"
 
-#: resources/views/settings.phtml:445
+#: resources/views/settings.phtml:443
 msgid ""
 "Select the default time stamp. This time stamp will be chosen if no specific "
 "time stamp is provided as URL parameter. If \"none\" is chosen, no time "
@@ -1257,18 +1252,18 @@ msgstr ""
 "verwendet, wenn keine spezifische Einstellung in der URL angegeben wird. Bei "
 "Auswahl von \"none\" wird kein Zeitstempel verwendet."
 
-#: resources/views/settings.phtml:452
+#: resources/views/settings.phtml:450
 msgid "Default Settings for GEDCOM Filters"
 msgstr "Voreinstellungen für GEDCOM-Filter"
 
-#: resources/views/settings.phtml:456 resources/views/settings.phtml:471
-#: resources/views/settings.phtml:486
+#: resources/views/settings.phtml:454 resources/views/settings.phtml:469
+#: resources/views/settings.phtml:484
 #, php-format
 msgid "Default GEDCOM filter %s"
 msgstr "Voreinstellung für GEDCOM-Filter %s"
 
-#: resources/views/settings.phtml:466 resources/views/settings.phtml:481
-#: resources/views/settings.phtml:496
+#: resources/views/settings.phtml:464 resources/views/settings.phtml:479
+#: resources/views/settings.phtml:494
 #, php-format
 msgid ""
 "Select a default filter for GEDCOM filter %s. This filter will be chosen if "
@@ -1277,7 +1272,7 @@ msgstr ""
 "Geben Sie die Voreinstellung für den GEDCOM -Filter %s an. Dieser Filter "
 "wird genutzt, wenn kein spezifischer Filter als URL-Parameter übergeben wird."
 
-#: resources/views/settings.phtml:507
+#: resources/views/settings.phtml:505
 msgid ""
 "In order to use changed settings for a download/upload, the settings need to "
 "be saved first."
